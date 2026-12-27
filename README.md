@@ -1,11 +1,11 @@
-<p align="center"><img src=".claude-plugin/icon.png" width="112" alt=""></p>
+<p align="center"><img src="https://raw.githubusercontent.com/sfxwave/glasswave/main/.claude-plugin/icon.png" width="112" alt=""></p>
 <h1 align="center">GlassWave</h1>
 <p align="center"><b>For when Siri isn't enough.</b><br>
 Claude uses your real iPhone: any app, plus full dev tools for iOS Safari.<br>
 No Mac. No Xcode. No Apple developer account. Nothing installed on the phone.</p>
 
-<p align="center"><img src="assets/fix-a-site.gif" width="840" alt="Claude taps a broken menu on a real iPhone, reads the error in Safari's console, fixes the script, reloads, and the menu opens"></p>
-<p align="center"><img src="assets/any-app.gif" width="840" alt="Claude opens Clock, starts the stopwatch, takes two laps and stops it"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/sfxwave/glasswave/main/assets/fix-a-site.gif" width="840" alt="Claude taps a broken menu on a real iPhone, reads the error in Safari's console, fixes the script, reloads, and the menu opens"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/sfxwave/glasswave/main/assets/any-app.gif" width="840" alt="Claude opens Clock, starts the stopwatch, takes two laps and stops it"></p>
 <p align="center"><sub>Real recordings on an iPhone 17 Pro over Wi-Fi, at normal speed. They show the tools; Claude's own thinking time comes on top.</sub></p>
 
 ## Set it up by asking
@@ -38,7 +38,7 @@ claude plugin marketplace add sfxwave/glasswave
 claude plugin install glasswave@glasswave
 ```
 
-Any other MCP client: command `glasswave`, argument `mcp`. More in [SETUP.md](SETUP.md).
+Any other MCP client: command `glasswave`, argument `mcp`. More in [SETUP.md](https://github.com/sfxwave/glasswave/blob/main/SETUP.md).
 </details>
 
 ## Why this one
@@ -115,9 +115,11 @@ Run `glasswave setup` again: it finds the first thing that is broken. Otherwise:
 - **Timeouts:** the phone is locked. Setting Auto-Lock to Never while you use it helps.
 - **After a restart of the phone:** run setup once with the cable in.
 - **`safari_serve` does not load:** a firewall on your computer is blocking the port. Windows asks once; allow it on private networks.
-- **Logs:** `daemon.log` and `cdp-bridge.log` in the state folder listed at the end of [SETUP.md](SETUP.md).
+- **Logs:** `daemon.log` and `cdp-bridge.log` in the state folder listed at the end of [SETUP.md](https://github.com/sfxwave/glasswave/blob/main/SETUP.md).
 
 ## Credits and licence
 
 Built on [pymobiledevice3](https://github.com/doronz88/pymobiledevice3), which does the hard work of speaking to iOS.
-[GPL-3.0-or-later](LICENSE). Not affiliated with Apple or Anthropic.
+[GPL-3.0-or-later](https://github.com/sfxwave/glasswave/blob/main/LICENSE). Not affiliated with Apple or Anthropic.
+
+<!-- mcp-name: io.github.sfxwave/glasswave -->

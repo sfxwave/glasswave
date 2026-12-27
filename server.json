@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sfxwave/glasswave",
+  "title": "GlassWave",
+  "description": "Use your real iPhone: any app, plus dev tools for iOS Safari. No Mac, nothing installed on it.",
+  "repository": {
+    "url": "https://github.com/sfxwave/glasswave",
+    "source": "github"
+  },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "glasswave",
+      "version": "0.1.1",
+      "runtimeHint": "uvx",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

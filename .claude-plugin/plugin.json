@@ -1,6 +1,6 @@
 {
   "name": "glasswave",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Let Claude use your real iPhone: any app, plus dev tools for iOS Safari. No Mac, no Xcode, nothing installed on the phone.",
   "author": { "name": "sfxwave" },
   "homepage": "https://github.com/sfxwave/glasswave",

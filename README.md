@@ -75,6 +75,10 @@ that iOS already has, so an ordinary Linux or Windows computer is enough.
 | `safari_console` `safari_network` | what went wrong |
 | `safari_shot` `safari_diff` `safari_baseline` | see it, and catch regressions |
 
+You can also browse the tools and their checks on [Glama](https://glama.ai/mcp/servers/sfxwave/glasswave):
+
+[![GlassWave on Glama](https://glama.ai/mcp/servers/sfxwave/glasswave/badges/score.svg)](https://glama.ai/mcp/servers/sfxwave/glasswave)
+
 The same things work from a shell: `glasswave app Settings`, `glasswave tap General`, `glasswave see`.
 
 ## Safety and privacy

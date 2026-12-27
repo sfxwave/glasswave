@@ -1,0 +1,10 @@
+{
+  "name": "glasswave",
+  "version": "0.1.0",
+  "description": "Let Claude use your real iPhone: any app, plus dev tools for iOS Safari. No Mac, no Xcode, nothing installed on the phone.",
+  "author": { "name": "sfxwave" },
+  "homepage": "https://github.com/sfxwave/glasswave",
+  "repository": "https://github.com/sfxwave/glasswave",
+  "license": "GPL-3.0-or-later",
+  "keywords": ["iphone", "ios", "mcp", "computer-use", "safari", "automation"]
+}

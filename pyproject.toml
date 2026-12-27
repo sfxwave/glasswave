@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "glasswave"
+version = "0.1.0"
+description = "Let Claude use your real iPhone: any app, plus dev tools for iOS Safari. No Mac, no Xcode, nothing installed on the phone."
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+keywords = ["iphone", "ios", "mcp", "claude", "claude-code", "ai-agent", "computer-use", "safari", "automation"]
+dependencies = [
+  "fastapi>=0.115",
+  "mcp>=2.3,<3",
+  "numpy>=2",
+  "pillow>=11",
+  # Pinned: the Wi-Fi support replaces two of its private functions. Upgrade on purpose, then test on a phone.
+  "pymobiledevice3==11.67.2",
+  "uvicorn>=0.34",
+  "websockets>=15",
+]
+
+[project.scripts]
+glasswave = "glasswave.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/sfxwave/glasswave"
+Issues = "https://github.com/sfxwave/glasswave/issues"
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx", "ruff>=0.9"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/glasswave"]
+
+[tool.ruff]
+line-length = 150
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I"]
+ignore = ["E501", "E702", "E731", "B904"]

@@ -1,0 +1,8 @@
+{
+  "name": "glasswave",
+  "owner": { "name": "sfxwave" },
+  "description": "Let Claude use your real iPhone.",
+  "plugins": [
+    { "name": "glasswave", "source": "./", "description": "See, tap, type and swipe in any iPhone app, and debug pages in real iOS Safari." }
+  ]
+}

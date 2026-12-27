@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>glasswave test page</title>
+<style>
+  :root { --sat: env(safe-area-inset-top); --sab: env(safe-area-inset-bottom);
+          --sal: env(safe-area-inset-left); --sar: env(safe-area-inset-right); }
+  body { margin: 0; font: 16px -apple-system, system-ui, sans-serif; background: #0b1020; color: #e8ecf8; }
+  header { position: sticky; top: 0; padding: calc(var(--sat) + 12px) 16px 12px; background: #1d2a55; }
+  main { padding: 16px; }
+  pre { white-space: pre-wrap; font-size: 13px; background: #111833; padding: 12px; border-radius: 8px; }
+  button { font-size: 18px; padding: 14px 20px; border-radius: 10px; border: 0; background: #2b50c8; color: #fff; }
+  #tapcount { margin-left: 12px; }
+  .spacer { height: 2400px; background: linear-gradient(#0b1020, #3a1d55); }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; padding: 12px 16px calc(var(--sab) + 12px); background: #552d1d; }
+</style>
+</head>
+<body>
+<header><strong>glasswave test page</strong></header>
+<main>
+  <button id="tap">Tap me</button><span id="tapcount">0 taps</span>
+  <p><input id="field" placeholder="type here" style="font-size:16px;padding:8px;width:80%"></p>
+  <pre id="out">measuring…</pre>
+  <div class="spacer"></div>
+</main>
+<footer id="foot">fixed footer (safe-area bottom)</footer>
+<script>
+  const out = document.getElementById('out');
+  const css = getComputedStyle(document.documentElement);
+  function measure() {
+    const vv = window.visualViewport;
+    return {
+      ua: navigator.userAgent,
+      secureContext: window.isSecureContext,
+      dpr: devicePixelRatio,
+      inner: [innerWidth, innerHeight],
+      client: [document.documentElement.clientWidth, document.documentElement.clientHeight],
+      visualViewport: vv && { w: vv.width, h: vv.height, offsetTop: vv.offsetTop, scale: vv.scale },
+      safeArea: { top: css.getPropertyValue('--sat'), bottom: css.getPropertyValue('--sab'),
+                  left: css.getPropertyValue('--sal'), right: css.getPropertyValue('--sar') },
+      scrollY,
+    };
+  }
+  window.__probe = measure;
+  function render() { out.textContent = JSON.stringify(measure(), null, 2); }
+  render(); addEventListener('resize', render); addEventListener('scroll', render, { passive: true });
+  let taps = 0;
+  document.getElementById('tap').addEventListener('click', () => {
+    taps++; document.getElementById('tapcount').textContent = taps + ' taps'; console.log('tap', taps);
+  });
+  addEventListener('touchstart', e => console.log('touchstart', e.touches.length), { passive: true });
+  console.log('probe loaded', JSON.stringify(measure()));
+  console.warn('probe warning sample');
+  setTimeout(() => { throw new Error('probe deliberate uncaught error'); }, 500);
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "iphone": { "command": "glasswave", "args": ["mcp"] }
+  }
+}

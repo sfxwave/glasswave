@@ -35,8 +35,8 @@ def test_mcp_starts_the_daemon():
             assert {"phone_setup", "phone_see", "phone_tap", "phone_do", "safari_open", "safari_console"} <= tools
             res = await s.call_tool("phone_status", {})
             assert json.loads(res.content[0].text)["version"] == __version__
+            assert client.running()  # in here: on Windows an agent may take the daemon with it when it closes
     asyncio.run(go())
-    assert client.running()
 
 
 def test_cli_status_then_stop():

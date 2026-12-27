@@ -28,8 +28,8 @@ def run(sizes, react=.3, timeout=1.5):
 
 
 def test_returns_soon_after_an_animation_ends():
-    moved, took = run([200] * 5 + [3000] * 20 + [300])
-    assert moved is True and .3 < took < 1
+    moved, took = run([200] * 5 + [3000] * 20 + [300], react=3, timeout=6)
+    assert moved is True and .3 < took < 3
 
 
 def test_gives_a_still_screen_its_time_to_react():

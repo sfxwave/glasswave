@@ -5,7 +5,7 @@ from glasswave.motion import Motion
 
 
 def run(sizes, react=.3, timeout=1.5):
-    """Play a stream of frames, 10 ms apart, against rest()."""
+    """Play a stream of frames, 20 ms apart, against rest()."""
     async def go():
         m = Motion()
         m.feed(200)
@@ -14,12 +14,12 @@ def run(sizes, react=.3, timeout=1.5):
         async def play():
             for i, s in enumerate(sizes):
                 m.feed(s + (i % 2) * 500 * (s > 1000))
-                await asyncio.sleep(.01)
+                await asyncio.sleep(.02)
             n = 0
             while sizes and sizes[-1]:
                 n += 1
                 m.feed(sizes[-1] + (n % 2) * 500 * (sizes[-1] > 1000))
-                await asyncio.sleep(.01)
+                await asyncio.sleep(.02)
         t = asyncio.create_task(play())
         moved = await m.rest(start, react, timeout)
         t.cancel()

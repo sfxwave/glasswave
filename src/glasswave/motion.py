@@ -54,7 +54,7 @@ class Motion:
             started = self.last_change > since
             if now - self.last_change > quiet and (started or now - since > react):
                 return started
-            await asyncio.sleep(0.01)
+            await asyncio.sleep(0.02)  # not less: the clock of Python 3.12 on Windows ticks every 16 ms, and shorter sleeps return at once
         return True  # a video or a game: it never rests
 
 

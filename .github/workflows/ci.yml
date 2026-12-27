@@ -24,3 +24,14 @@ jobs:
       - run: uv run ruff check
       - run: uv run pytest -q
       - run: uv build
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t glasswave .
+      - name: The server starts and lists its tools
+        run: |
+          (echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}'
+           echo '{"jsonrpc":"2.0","method":"notifications/initialized"}'
+           echo '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'; sleep 15) | docker run -i --rm glasswave | tee out.txt | cut -c1-300
+          grep -q '"phone_see"' out.txt
